@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model LeaderboardEntry {
+  id          String   @id @default(cuid())
+  playerName  String
+  ecoScore    Float
+  level       Int
+  biodiversity Float
+  co2Level    Float
+  airQuality  Float
+  waterPurity Float
+  happiness   Float
+  totalBuildings Int
+  prestigeLevel Int    @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([ecoScore(sort: Desc)])
+}
+
+model GameSave {
+  id        String   @id @default(cuid())
+  playerName String  @unique
+  gameState Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  bio          String   @default("")
+  ecoScore     Float    @default(0)
+  level        Int      @default(1)
+  gameState    Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([ecoScore(sort: Desc)])
+}
